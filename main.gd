@@ -420,7 +420,7 @@ func _update_dice_visuals(animated: bool) -> void:
 			"JUMP2": symbol = "SKOK\n+2"
 			"JUMP3": symbol = "SKOK\n+3"
 			"FREEZE": symbol = "LÓD\n5s"
-		var prefix := ["KAMIENNA", "ZŁOTA", "OGNISTA"][kind]
+		var prefix: String = ["KAMIENNA", "ZŁOTA", "OGNISTA"][kind]
 		b.text = "%s\n%s\n[%d]" % [prefix, symbol, i + 1]
 		var color := Color("#64748b") if kind == DIE_STONE else (Color("#b7791f") if kind == DIE_GOLD else Color("#991b1b"))
 		if bool(die["locked"]):
