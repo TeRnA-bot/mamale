@@ -1,23 +1,27 @@
-# Płonąca Wieża Chciwości
+# Alchemiczna Wieża Chciwości
 
-Prototyp gry typu push-your-luck roguelike przygotowany w **Godot 4.8** na podstawie dostarczonej specyfikacji.
+Projekt Godot 4.8 — platformówka 2D z fizyką w stylu Jump King i hazardem kościanym w realiach wiktoriańskiej rewolucji przemysłowej.
+
+## Aktualny etap: Krok 1 — fizyka 2D
+- Postać CharacterBody2D z ładowanym skokiem.
+- Ruch A/D lub strzałkami.
+- Przytrzymaj Spację (do 0,7 s), a następnie puść, aby skoczyć.
+- Brak korekty kierunku w powietrzu.
+- Odbicie od pionowych ścian.
+- Ogłuszenie po upadku z wysokości większej niż dwa piętra.
+- Kamera podąża za postacią.
+- Testowy wycinek ceglanej wieży.
 
 ## Uruchomienie
 1. Otwórz Godot 4.8.
-2. Wybierz **Import** i wskaż plik `project.godot`.
-3. Uruchom projekt klawiszem F6/F5 lub przyciskiem Play.
+2. Zaimportuj project.godot.
+3. Uruchom projekt klawiszem F5.
 
-## Sterowanie
-- Kliknięcie kości lub klawisze 1–5: blokada/odblokowanie.
-- Spacja: przerzut niezablokowanych kości.
-- W: wspinaczka po spełnieniu warunku.
-- Q: ciekły azot (koszt 60 złota z kieszeni).
-- R: restart podejścia.
+## Struktura
+- core/enums.gd — enumy faz gry, stanów postaci i kości.
+- entities/player.gd — kontroler fizyki.
+- entities/player.tscn — scena gracza z kamerą i kolizją.
+- main.gd / main.tscn — testowy poziom i HUD.
 
-## Zasady prototypu
-Pięć kości (3 kamienne, 1 złota, 1 ognista), 20 pięter, rosnąca lawa, czaszki i specjalne ścianki, balkony, złoto oraz sklep po podejściu. To grywalny fundament MVP; część rozbudowanych elementów z dokumentu (pełna meta-progresja, proceduralne audio, shadery, osobny GameEngine/FSM i animacje) pozostaje do dalszej implementacji.
-
-## Projekt
-- `main.tscn` — scena startowa.
-- `main.gd` — logika prototypu i interfejs.
-- `project.godot` — konfiguracja projektu.
+## Następne etapy
+Zielony Roztwór, kości wiktoriańskie, 50-piętrowa wieża, Warsztat, zapis JSON, shadery i proceduralne audio.
