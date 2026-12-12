@@ -36,6 +36,7 @@ func _build_tower() -> void:
 	bg.color = Color("#121014")
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var layer := CanvasLayer.new()
+	layer.layer = -1
 	add_child(layer)
 	layer.add_child(bg)
 	_add_platform(Vector2(0, 80), Vector2(1000, 48), Color("#5c2c24"))
@@ -46,7 +47,7 @@ func _build_tower() -> void:
 	]
 	var colors: Array[Color] = [Color("#71392d"), Color("#76503a"), Color("#6a3931"), Color("#5b4540"), Color("#73543c")]
 	for i in range(ledges.size()):
-		_add_platform(ledges[i], Vector2(230, 28), colors[mini(4, i / 2)])
+		_add_platform(ledges[i], Vector2(230, 28), colors[mini(4, int(i / 2))])
 	_add_platform(Vector2(-420, -660), Vector2(36, 1550), Color("#33252a"))
 	_add_platform(Vector2(420, -660), Vector2(36, 1550), Color("#33252a"))
 
